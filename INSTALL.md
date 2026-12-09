@@ -17,6 +17,9 @@ hardened systemd service, puts nginx in front of it, closes the firewall to 22/8
 sudo audiotams cert radio.example.com
 ```
 
+**Lost the server?** See [RECOVERY.md](RECOVERY.md): one machine image kept current, and a rebuild
+from nothing when there is no image.
+
 ## Why there are two repositories
 
 The source repository is **private**: it names an internal archive host, how that host is
