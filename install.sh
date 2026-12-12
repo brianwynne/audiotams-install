@@ -370,6 +370,17 @@ install -d -m 0755 /etc/update-motd.d
 install -m 0755 "$WORK/deploy/motd-audiotams.sh" /etc/update-motd.d/99-audiotams
 ok "audiotams command installed; login banner added"
 
+# Log rotation. Until this existed the logs grew for the life of the machine, on the system disk
+# (ADR-0007 §5). Installed on every upgrade too, so a server that has been running for months gets it.
+if [ -f "$WORK/deploy/audiotams.logrotate" ]; then
+  install -m 0644 -o root -g root "$WORK/deploy/audiotams.logrotate" /etc/logrotate.d/audiotams
+  if command -v logrotate >/dev/null 2>&1; then
+    ok "logs rotated daily, 14 kept ($LOG_DIR)"
+  else
+    warn "logrotate is not installed, so $LOG_DIR will keep growing — install it: apt-get install logrotate"
+  fi
+fi
+
 # --- 5. service --------------------------------------------------------------------------------------
 say "Installing the service"
 install -m 0644 "$WORK/deploy/audiotams.service" /etc/systemd/system/audiotams.service
